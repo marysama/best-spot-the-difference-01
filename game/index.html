@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinframe Atelier — Spot the Difference</title>
+<meta name="description" content="Twinframe Atelier: a hand-drawn procedural spot-the-difference game. Two near-identical pictures, hidden changes, hints, combos and 60 levels across six painted worlds.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="bm-a"></span><span class="bm-b"></span></div>
+      <div>
+        <h1>Twinframe Atelier</h1>
+        <p>spot the difference</p>
+      </div>
+    </div>
+    <div class="level-tag">
+      <span id="level-kicker">Level 1</span>
+      <strong id="level-name">Harbor Dawn</strong>
+    </div>
+    <div class="top-actions">
+      <button id="btn-map" class="chip-btn" type="button" title="Level map (M)">&#9776; Map</button>
+      <button id="btn-sound" class="chip-btn" type="button" title="Sound on/off (S)">&#9835; Sound</button>
+      <button id="btn-pause" class="chip-btn" type="button" title="Pause (P)">&#10073;&#10073; Pause</button>
+    </div>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hud-card remaining-card">
+      <span class="hud-label">Differences left</span>
+      <span class="hud-big"><span id="hud-remaining">5</span><small id="hud-total">/ 5</small></span>
+      <div id="found-dots" aria-hidden="true"></div>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Time</span>
+      <span class="hud-big" id="hud-time">2:00</span>
+      <div class="time-track"><div id="time-fill"></div></div>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Score</span>
+      <span class="hud-big" id="hud-score">0</span>
+      <span class="hud-sub" id="hud-combo">combo &times;1</span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Mistakes</span>
+      <span class="hud-big hearts" id="hud-hearts">&#10084;&#10084;&#10084;&#10084;&#10084;</span>
+      <span class="hud-sub">wrong tap &minus;3s</span>
+    </div>
+    <div class="hud-actions">
+      <button id="btn-hint" class="action-btn hint" type="button" title="Reveal one difference (H)">&#10024; Hint <span id="hint-count">3</span></button>
+      <button id="btn-zoom" class="action-btn" type="button" title="Magnifier lens (Z)">&#128269; Lens</button>
+      <button id="btn-restart" class="action-btn" type="button" title="Restart level (R)">&#8635; Restart</button>
+    </div>
+  </section>
+
+  <main id="stage">
+    <figure class="frame" id="frame-left">
+      <figcaption><span class="frame-dot a"></span> Original</figcaption>
+      <div class="canvas-wrap">
+        <canvas id="cv-left" width="800" height="600" tabindex="0" aria-label="Original picture. Click a difference, or use arrow keys and Enter."></canvas>
+        <canvas id="lens-left" class="lens" width="220" height="220" hidden></canvas>
+      </div>
+    </figure>
+    <div id="vs-badge" aria-hidden="true">vs</div>
+    <figure class="frame" id="frame-right">
+      <figcaption><span class="frame-dot b"></span> Twin</figcaption>
+      <div class="canvas-wrap">
+        <canvas id="cv-right" width="800" height="600" tabindex="0" aria-label="Twin picture. Click a difference, or use arrow keys and Enter."></canvas>
+        <canvas id="lens-right" class="lens" width="220" height="220" hidden></canvas>
+      </div>
+    </figure>
+  </main>
+
+  <footer id="footbar">
+    <p id="message" role="status">Find every change hiding in the twin picture. Click either frame.</p>
+    <p class="keys">Click / tap &middot; <kbd>&larr;&uarr;&darr;&rarr;</kbd> + <kbd>Enter</kbd> mark &middot; <kbd>H</kbd> hint &middot; <kbd>Z</kbd> lens &middot; <kbd>P</kbd> pause</p>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card"></div>
+  </div>
+  <div id="toast" hidden></div>
+</div>
+<script src="src/rng.js"></script>
+<script src="src/art.js"></script>
+<script src="src/scenes.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
